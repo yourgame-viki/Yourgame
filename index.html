@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yourgame – Hobbi Játékoldal</title>
+    <style>
+        :root[data-theme="dark"] {
+            --bg: #0b0e14; --surface: #151a24; --hover: #1e2533;
+            --text: #f1f5f9; --muted: #94a3b8; --accent: #6366f1;
+            --accent-hover: #4f46e5; --border: #262f40;
+        }
+        :root[data-theme="light"] {
+            --bg: #f8fafc; --surface: #ffffff; --hover: #f1f5f9;
+            --text: #0f172a; --muted: #475569; --accent: #4f46e5;
+            --accent-hover: #4338ca; --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.25s; }
+        header {
+            position: sticky; top: 0; z-index: 100; background: var(--surface);
+            border-bottom: 1px solid var(--border); padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        nav, .actions { display: flex; align-items: center; gap: 1rem; }
+        nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+        nav a:hover { color: var(--accent); }
+        .btn {
+            padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: 600;
+            cursor: pointer; border: none; font-size: 0.9rem; transition: 0.2s;
+        }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-outline:hover { background: var(--hover); }
+        .hero { text-align: center; padding: 4.5rem 5% 3rem; max-width: 750px; margin: 0 auto; }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+        .hero-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        section { padding: 3rem 5%; max-width: 1050px; margin: 0 auto; }
+        h2 { font-size: 1.7rem; margin-bottom: 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card:hover { border-color: var(--accent); transform: translateY(-3px); transition: 0.2s; }
+        .icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; margin: 0.5rem 0 1.2rem; }
+        .table-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); }
+        th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--hover); }
+        .toast {
+            position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #fff;
+            padding: 0.8rem 1.3rem; border-radius: 8px; font-weight: 600;
+            opacity: 0; pointer-events: none; transition: 0.3s; z-index: 1000;
+        }
+        .toast.show { opacity: 1; }
+        footer { text-align: center; padding: 2rem; margin-top: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">🎮 your<span>game</span></a>
+        <nav>
+            <a href="#jatekok">Játékok</a>
+            <a href="#ranglista">Ranglista</a>
+        </nav>
+        <div class="actions">
+            <button id="inviteBtn" class="btn btn-primary">🤝 Barátok meghívása</button>
+            <button id="themeBtn" class="btn btn-outline">☀️ Világos mód</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Üdvözöl a <span>yourgame</span>!</h1>
+            <p>Gyors minijátékok és baráti versengés egy helyen. Hívd meg a barátaidat, és döntsd meg a rekordokat!</p>
+            <div class="hero-btns">
+                <a href="#jatekok" class="btn btn-primary">🚀 Játék indítása</a>
+                <a href="#ranglista" class="btn btn-outline">🏆 Ranglista</a>
+            </div>
+        </div>
+
+        <section id="jatekok">
+            <h2>🕹️ Játékok</h2>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <div class="icon">⚡</div>
+                        <h3>Reflex Teszt</h3>
+                        <p>Kattints abban a pillanatban, ahogy a képernyő zöldre vált!</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="notify('Reflex Teszt indítása...')">Játék indítása</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="icon">🧠</div>
+                        <h3>Memória Mester</h3>
+                        <p>Jegyezd meg a felvillanó mintát, és ismételd meg hiba nélkül.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="notify('Memória Mester indítása...')">Játék indítása</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="icon">🎯</div>
+                        <h3>Célbalövő</h3>
+                        <p>Kattints le minél több célpontot 30 másodperc alatt.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="notify('Célbalövő indítása...')">Játék indítása</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="ranglista">
+            <h2>🏆 Ranglista</h2>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr><th>Helyezés</th><th>Játékos</th><th>Játék</th><th>Pontszám</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>#1 🥇</strong></td><td>ShadowHUN</td><td>Célbalövő</td><td>14 850 pont</td></tr>
+                        <tr><td><strong>#2 🥈</strong></td><td>Kitti_99</td><td>Memória Mester</td><td>13 200 pont</td></tr>
+                        <tr><td><strong>#3 🥉</strong></td><td>BenceGamer</td><td>Reflex Teszt</td><td>11 940 pont</td></tr>
+                        <tr><td>#4</td><td>PixelRóka</td><td>Célbalövő</td><td>10 410 pont</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 yourgame – Minden jog fenntartva.</p>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        const html = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const setTheme = (t) => {
+            html.setAttribute('data-theme', t);
+            localStorage.setItem('yg-theme', t);
+            themeBtn.textContent = t === 'dark' ? '☀️ Világos mód' : '🌙 Sötét mód';
+        };
+        setTheme(localStorage.getItem('yg-theme') || 'dark');
+        themeBtn.onclick = () => setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+        const toast = document.getElementById('toast');
+        function notify(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        document.getElementById('inviteBtn').onclick = () => {
+            navigator.clipboard.writeText(window.location.href)
+                .then(() => notify('🔗 Meghívó link a vágólapra másolva!'))
+                .catch(() => notify('🔗 Másold ki a böngésző címsorát!'));
+        };
+    </script>
+</body>
+</html>
